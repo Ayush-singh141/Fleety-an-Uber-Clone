@@ -1,0 +1,23 @@
+require("dotenv").config();
+const cors = require("cors");
+const express = require("express");
+const app = express();
+const connect = require("./db/db.js");
+const userRoutes = require("./routes/user.routes.js");
+const cookieParser = require("cookie-parser");
+const captainRoutes = require("./routes/captain.routes.js");
+const mapsRoutes = require("./routes/maps.routes.js");
+const rideRoutes = require("./routes/ride.routes.js");
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+connect();
+app.get("/", (req, res) => {
+  res.send("helo world");
+});
+app.use("/users", userRoutes);
+app.use("/captains",captainRoutes);
+app.use("/maps",mapsRoutes);
+app.use("/rides",rideRoutes);
+module.exports = app;
